@@ -1,74 +1,207 @@
 <!doctype html>
-<html lang="en">
+<html lang="vi">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="KhaiIT — software development, embedded systems, IT infrastructure and practical tools. Explore selected projects and public repositories.">
-<meta name="color-scheme" content="light dark">
-<title>KhaiIT — Developer Portfolio</title>
-<link rel="canonical" href="https://khainh96.ggff.net/">
-<link rel="icon" type="image/svg+xml" href="/favicon.svg">
-<meta property="og:type" content="website">
-<meta property="og:title" content="KhaiIT — Developer Portfolio">
-<meta property="og:description" content="Software development, embedded systems, IT infrastructure and practical tools.">
-<meta property="og:url" content="https://khainh96.ggff.net/">
-<meta property="og:site_name" content="KhaiIT">
-<meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="KhaiIT — Developer Portfolio">
-<meta name="twitter:description" content="Software development, embedded systems, IT infrastructure and practical tools.">
-<script>try{const t=localStorage.getItem('khai-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch{}</script>
-<style>
-:root{color-scheme:light;--bg:#f6f7fb;--paper:#fff;--soft:#eef0f9;--text:#182137;--muted:#58647b;--border:#dfe3ee;--accent:#4e46c9;--accent-ink:#fff;--hero:#e9e9ff;--shadow:0 10px 38px #26315b0b}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0c1020;--paper:#141a2d;--soft:#1c243b;--text:#edf0fb;--muted:#a8b2cb;--border:#2a344d;--accent:#a9a6ff;--accent-ink:#15143a;--hero:#222149;--shadow:0 10px 38px #0003}}
-:root[data-theme=dark]{color-scheme:dark;--bg:#0c1020;--paper:#141a2d;--soft:#1c243b;--text:#edf0fb;--muted:#a8b2cb;--border:#2a344d;--accent:#a9a6ff;--accent-ink:#15143a;--hero:#222149;--shadow:0 10px 38px #0003}
-*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.6}a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}button,input,select{font:inherit}button{cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:3px}button,input,select{color:var(--text)}.wrap{width:min(1130px,calc(100% - 40px));margin:auto}.skip{position:absolute;left:12px;top:-80px;z-index:20;background:var(--paper);padding:10px}.skip:focus{top:12px}.top{border-bottom:1px solid var(--border);background:var(--bg)}.nav{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:70px}.brand{font-size:1.15rem;font-weight:800;color:var(--text);display:inline-flex;align-items:center;gap:10px}.logo{display:grid;place-items:center;width:36px;height:36px;border-radius:10px;background:var(--accent);color:var(--accent-ink);font-weight:800}.navlinks{display:flex;align-items:center;gap:20px;flex-wrap:wrap}.navlinks a{color:var(--muted);font-size:.9rem;font-weight:600}.iconbutton,.pill,.button{border:1px solid var(--border);border-radius:10px;padding:9px 14px;background:var(--paper);font-weight:650;font-size:.9rem;display:inline-flex;align-items:center;justify-content:center;gap:7px;color:var(--text)}.iconbutton{min-height:44px;min-width:44px}.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}.button:hover,.pill:hover{border-color:var(--accent);text-decoration:none}.hero{margin-top:34px;display:grid;grid-template-columns:1.7fr 1fr;gap:16px}.hero-main,.hero-side,.panel,.project{border:1px solid var(--border);border-radius:22px;background:var(--paper);box-shadow:var(--shadow)}.hero-main{padding:clamp(24px,4.5vw,56px);background:linear-gradient(135deg,var(--paper),var(--hero));position:relative;overflow:hidden}.eyebrow{font-size:.72rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin:0 0 12px}.hero h1{font-size:clamp(2.5rem,5vw,4.5rem);line-height:1.07;letter-spacing:-.065em;margin:0 0 20px;max-width:12ch}.hero p:not(.eyebrow){color:var(--muted);max-width:52ch;margin:0 0 24px;font-size:1.02rem}.actions{display:flex;gap:10px;flex-wrap:wrap}.hero-side{padding:24px;display:flex;flex-direction:column;justify-content:space-between;gap:20px}.avatar{width:64px;height:64px;display:grid;place-items:center;border-radius:20px;color:var(--accent);background:var(--soft);font-size:1.7rem;font-weight:800;letter-spacing:-.05em}.hero-side h2{font-size:1.35rem;margin:10px 0 0}.hero-side p{font-size:.9rem;margin:4px 0;color:var(--muted)}.focus{border-top:1px solid var(--border);padding-top:16px;display:grid;gap:10px}.focus span{font-size:.87rem;font-weight:600;display:flex;gap:10px;align-items:center}.dot{width:7px;height:7px;display:inline-block;border-radius:50%;background:var(--accent);flex:none}.section{margin-top:58px}.section-head{display:flex;align-items:end;justify-content:space-between;gap:16px;margin-bottom:18px}.section-head h2{font-size:clamp(1.65rem,3vw,2.15rem);letter-spacing:-.04em;line-height:1.2;margin:0}.section-head p{margin:6px 0 0;color:var(--muted);font-size:.93rem}.count{font-size:.8rem;color:var(--muted);white-space:nowrap}.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}.pill{border-radius:999px;font-size:.8rem;padding:7px 13px}.pill[aria-pressed=true]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}.search{width:100%;border:1px solid var(--border);background:var(--paper);border-radius:11px;padding:12px 15px;min-width:0;margin:0 0 12px}.project-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}.project{padding:23px;display:flex;flex-direction:column;min-width:0;gap:12px}.project[hidden]{display:none}.project.featured{grid-column:span 2;background:linear-gradient(140deg,var(--paper),var(--hero))}.project h3{font-size:1.22rem;letter-spacing:-.025em;margin:0;line-height:1.3;overflow-wrap:anywhere}.project p{color:var(--muted);font-size:.91rem;margin:0;flex:1}.project .mark{display:flex;align-items:center;justify-content:space-between;gap:10px}.project .mark span:first-child{width:42px;height:42px;display:grid;place-items:center;border-radius:12px;background:var(--soft);color:var(--accent);font-weight:800;font-family:ui-monospace,monospace;font-size:.85rem}.category{color:var(--muted);font-size:.72rem;font-weight:750;text-transform:uppercase;letter-spacing:.07em;text-align:right}.tags{display:flex;gap:6px;flex-wrap:wrap}.tag{font-size:.73rem;background:var(--soft);color:var(--text);border-radius:7px;padding:3px 8px;font-weight:550}.project-links{display:flex;gap:14px;flex-wrap:wrap;border-top:1px solid var(--border);padding-top:11px}.project-links a{font-size:.86rem;font-weight:700}.stack-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.panel{padding:20px}.panel h3{margin:0 0 12px;font-size:.95rem}.repo-controls{display:flex;gap:10px;align-items:center;margin-bottom:12px}.repo-controls .search{margin:0;flex:1}.repo-controls select{border:1px solid var(--border);background:var(--paper);border-radius:10px;padding:12px;max-width:100%}.repo-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.repo{border:1px solid var(--border);border-radius:13px;background:var(--paper);padding:14px;min-width:0}.repo a{font-weight:700;font-size:.93rem;overflow-wrap:anywhere}.repo p{font-size:.8rem;line-height:1.5;color:var(--muted);margin:5px 0 10px;overflow-wrap:anywhere}.repo-meta{display:flex;flex-wrap:wrap;gap:10px;color:var(--muted);font-size:.72rem}.status{font-size:.86rem;color:var(--muted);margin:12px 0}.footer{margin-top:60px;padding:24px 0 40px;border-top:1px solid var(--border);display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;color:var(--muted);font-size:.86rem}.footer a{font-weight:650}[hidden]{display:none!important}
-@media(max-width:850px){.project-grid,.stack-grid,.repo-list{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{grid-template-columns:1.4fr 1fr}.navlinks{gap:12px}.hero-main{padding:32px}}
-@media(max-width:600px){.wrap{width:calc(100% - 28px)}.nav{min-height:64px;gap:8px}.navlinks a{display:none}.hero{grid-template-columns:1fr;margin-top:20px}.hero-main{padding:26px}.hero-side{padding:20px}.section{margin-top:40px}.project-grid,.stack-grid,.repo-list{grid-template-columns:1fr}.project.featured{grid-column:auto}.section-head{align-items:start;flex-wrap:wrap}.repo-controls{flex-wrap:wrap}.repo-controls .search{flex-basis:100%}.repo-controls select{flex:1}.footer{margin-top:40px}.hero h1{font-size:2.8rem}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#090b16">
+  <meta name="description" content="Các dự án cá nhân của KhaiIT về phần mềm, thiết bị IoT và ứng dụng AI trong công việc hằng ngày.">
+  <title>KhaiIT | Dự án cá nhân</title>
+  <link rel="icon" href="assets/mascot.svg" type="image/svg+xml">
+  <link rel="canonical" href="https://khaiit96.cv/">
+  <meta name="color-scheme" content="light dark">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="KhaiIT">
+  <meta property="og:title" content="KhaiIT | Dự án cá nhân">
+  <meta property="og:url" content="https://khaiit96.cv/">
+  <meta property="og:description" content="Khám phá các dự án phần mềm, AI và thiết bị thông minh của KhaiIT.">
+  <meta property="og:image" content="https://khaiit96.cv/assets/desk.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="KhaiIT | Dự án cá nhân">
+  <meta name="twitter:description" content="Khám phá các dự án phần mềm, AI và thiết bị thông minh của KhaiIT.">
+  <meta name="twitter:image" content="https://khaiit96.cv/assets/desk.webp">
+  <script>
+    const systemTheme = matchMedia("(prefers-color-scheme: dark)");
+    let preferredTheme;
+    try { preferredTheme = localStorage.getItem("khai-theme"); } catch {}
+    if (!["light","dark"].includes(preferredTheme)) preferredTheme = null;
+    document.documentElement.dataset.theme = preferredTheme || (systemTheme.matches ? "dark" : "light");
+  </script>
+  <link rel="preload" href="assets/inter-regular.woff" as="font" type="font/woff" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script src="portfolio.js" defer></script>
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
-<header class="top"><nav class="wrap nav" aria-label="Main navigation"><a class="brand" href="#main"><span class="logo" aria-hidden="true">K.</span>KhaiIT</a><div class="navlinks"><a href="#projects">Projects</a><a href="#stack">Stack</a><a href="#repositories">Repositories</a><a href="#contact">Contact</a><a href="https://github.com/khaivn1996">GitHub ↗</a><button class="iconbutton" id="theme" type="button" aria-label="Switch color theme">◐</button></div></nav></header>
-<main class="wrap" id="main">
-<section class="hero" aria-label="Introduction"><div class="hero-main"><p class="eyebrow">Developer portfolio / 01</p><h1>Building things that work.</h1><p>Software, connected devices and practical tools for everyday workflows. From Android and embedded systems to full-stack applications and IT automation.</p><div class="actions"><a class="button primary" href="#projects">Explore projects ↓</a><a class="button" href="https://github.com/khaivn1996">GitHub profile ↗</a><a class="button" href="#contact">Contact me</a></div></div><aside class="hero-side"><div><div class="avatar" aria-hidden="true">K.</div><h2>KhaiIT</h2><p>@khaivn1996</p><p>Software Development · Embedded Systems &amp; IoT · IT Infrastructure</p></div><div class="focus"><span><i class="dot"></i> Mobile &amp; full-stack development</span><span><i class="dot"></i> Hardware &amp; smart home integrations</span><span><i class="dot"></i> Systems &amp; developer automation</span></div></aside></section>
-<section class="section" id="projects"><div class="section-head"><div><p class="eyebrow">01 / Selected work</p><h2>Projects</h2><p>A curated collection of applications, firmware and developer tools.</p></div><span class="count" id="project-count" aria-live="polite">9 projects</span></div>
-<label for="project-search" class="eyebrow">Find a project</label><input id="project-search" class="search" type="search" placeholder="Search projects, technologies or features…" autocomplete="off">
-<div class="filters" role="group" aria-label="Filter projects" id="filters"><button class="pill" type="button" data-filter="all" aria-pressed="true">All</button><button class="pill" type="button" data-filter="android" aria-pressed="false">Android</button><button class="pill" type="button" data-filter="iot" aria-pressed="false">IoT</button><button class="pill" type="button" data-filter="web" aria-pressed="false">Web</button><button class="pill" type="button" data-filter="desktop" aria-pressed="false">Desktop</button><button class="pill" type="button" data-filter="ai" aria-pressed="false">AI</button><button class="pill" type="button" data-filter="automation" aria-pressed="false">Automation</button></div>
-<div class="project-grid" id="project-grid">
-<article class="project featured" data-category="android iot"><div class="mark"><span>RC</span><span class="category">Android · IoT</span></div><h3>KhaiRC — Smart Home Ecosystem</h3><p>Android remote control for home devices, combining infrared, Wake-on-LAN, Tuya Cloud and HTTPS integration with an ESP32 hub.</p><div class="tags"><span class="tag">Kotlin</span><span class="tag">Jetpack Compose</span><span class="tag">Material 3</span></div><div class="project-links"><a href="https://github.com/khaivn1996/KhaiRC">Android repository ↗</a><a href="https://github.com/khaivn1996/KhaiRC-ESP32-Hub">ESP32 firmware ↗</a></div></article>
-<article class="project" data-category="iot web"><div class="mark"><span>MCU</span><span class="category">Embedded</span></div><h3>KhaiRC ESP32 Hub</h3><p>Wi-Fi gateway with infrared control, REST API, HTTPS web UI, local device integrations and OTA updates.</p><div class="tags"><span class="tag">C++</span><span class="tag">ESP32-S3</span><span class="tag">PlatformIO</span></div><div class="project-links"><a href="https://github.com/khaivn1996/KhaiRC-ESP32-Hub">Repository ↗</a></div></article>
-<article class="project" data-category="web automation"><div class="mark"><span>SPX</span><span class="category">Web utility</span></div><h3>SPX Label Studio</h3><p>Create 50 × 30 mm shipping labels with CODE128 barcodes, export PNG images and print from a browser or compatible Bluetooth printer.</p><div class="tags"><span class="tag">JavaScript</span><span class="tag">SVG</span><span class="tag">Web Bluetooth</span></div><div class="project-links"><a href="https://spx.khainh96.ggff.net/">Open application ↗</a></div></article>
-<article class="project" data-category="web"><div class="mark"><span>KW</span><span class="category">Full-stack</span></div><h3>KWallet</h3><p>Personal finance management with wallets, income and expense transactions, categories and reporting.</p><div class="tags"><span class="tag">Vue 3</span><span class="tag">NestJS</span><span class="tag">Prisma</span><span class="tag">SQLite</span></div><div class="project-links"><a href="https://github.com/khaivn1996/qlct_fe">Frontend ↗</a><a href="https://github.com/khaivn1996/qlct_be">Backend ↗</a></div></article>
-<article class="project" data-category="desktop iot"><div class="mark"><span>RGB</span><span class="category">Desktop · Hardware</span></div><h3>Hi75C Pro Artemis Native RGB</h3><p>Native wired USB RGB plugin for the LEOBOG Hi75C Pro keyboard with per-key effects and reconnect handling.</p><div class="tags"><span class="tag">C#</span><span class="tag">.NET</span><span class="tag">USB HID</span></div><div class="project-links"><a href="https://github.com/khaivn1996/Hi75CProArtemisNativeRGB">Repository ↗</a></div></article>
-<article class="project" data-category="ai automation"><div class="mark"><span>SRT</span><span class="category">AI · Automation</span></div><h3>SRT AI Translator</h3><p>Gemini-powered subtitle translation with per-release glossaries, overrides, caching and resumable checkpoints.</p><div class="tags"><span class="tag">Python</span><span class="tag">Gemini API</span><span class="tag">Pydantic</span></div><div class="project-links"><a href="https://github.com/khaivn1996/srt-ai-translator">Repository ↗</a></div></article>
-<article class="project" data-category="web"><div class="mark"><span>PiP</span><span class="category">Web utility</span></div><h3>KTimer</h3><p>A browser clock using Time.is with Picture-in-Picture display for time-sensitive tasks.</p><div class="tags"><span class="tag">HTML</span><span class="tag">JavaScript</span><span class="tag">Canvas API</span></div><div class="project-links"><a href="https://github.com/khaivn1996/KTimer">Repository ↗</a></div></article>
-<article class="project" data-category="web"><div class="mark"><span>HR</span><span class="category">Web application</span></div><h3>QLNS</h3><p>Earlier web-based human resource management project built using PHP and Bootstrap.</p><div class="tags"><span class="tag">PHP</span><span class="tag">Bootstrap</span></div><div class="project-links"><a href="https://github.com/khaivn1996/QLNS">Repository ↗</a></div></article>
-<article class="project" data-category="ai automation"><div class="mark"><span>AI</span><span class="category">Developer tooling</span></div><h3>HRM Workspace Rules</h3><p>Workspace documentation, reusable workflows, agent rules and skills for AI-assisted development.</p><div class="tags"><span class="tag">Markdown</span><span class="tag">AGENTS.md</span><span class="tag">Roo Code</span></div><div class="project-links"><a href="https://github.com/khaivn1996/hrm-workflow">Repository ↗</a></div></article>
-</div><p id="project-empty" class="status" hidden>No projects match your search.</p></section>
-<section class="section" id="stack"><div class="section-head"><div><p class="eyebrow">02 / Toolbox</p><h2>Technology stack</h2><p>Tools and technologies across projects and areas of work.</p></div></div><div class="stack-grid">
-<div class="panel"><h3>Mobile</h3><div class="tags"><span class="tag">Kotlin</span><span class="tag">Android</span><span class="tag">Jetpack Compose</span><span class="tag">Material 3</span></div></div><div class="panel"><h3>Embedded &amp; IoT</h3><div class="tags"><span class="tag">C++</span><span class="tag">ESP32</span><span class="tag">Arduino</span><span class="tag">PlatformIO</span><span class="tag">USB HID</span></div></div><div class="panel"><h3>Web &amp; backend</h3><div class="tags"><span class="tag">TypeScript</span><span class="tag">Vue 3</span><span class="tag">NestJS</span><span class="tag">PHP</span><span class="tag">REST APIs</span><span class="tag">Web Bluetooth</span></div></div><div class="panel"><h3>Desktop &amp; automation</h3><div class="tags"><span class="tag">C#</span><span class="tag">.NET</span><span class="tag">Python</span><span class="tag">JavaScript</span></div></div><div class="panel"><h3>Data</h3><div class="tags"><span class="tag">SQLite</span><span class="tag">Prisma</span><span class="tag">SQL Server</span></div></div><div class="panel"><h3>Infrastructure</h3><div class="tags"><span class="tag">Linux</span><span class="tag">OpenWrt</span><span class="tag">Git</span><span class="tag">GitHub</span><span class="tag">Cloudflare</span><span class="tag">Vercel</span></div></div>
-</div></section>
-<section class="section" id="repositories"><div class="section-head"><div><p class="eyebrow">03 / GitHub directory</p><h2>Public repositories</h2><p>Live GitHub directory. Forks are listed separately and do not imply original authorship.</p></div><a class="button" href="https://github.com/khaivn1996?tab=repositories">View on GitHub ↗</a></div><div class="repo-controls"><input class="search" id="repo-search" type="search" aria-label="Search public repositories" placeholder="Search repositories…" autocomplete="off"><select id="repo-type" aria-label="Repository type"><option value="nonfork">Non-fork repositories</option><option value="fork">Forks</option><option value="all">All public repositories</option></select><button type="button" class="button" id="refresh">Refresh</button></div><p class="status" id="repo-status" role="status">Loading public repositories…</p><div class="repo-list" id="repo-list"></div><noscript><p class="status">Enable JavaScript to browse the live directory, or open the GitHub link above.</p></noscript></section>
-<section class="section" id="contact"><div class="section-head"><div><p class="eyebrow">04 / Get in touch</p><h2>Contact</h2><p>Software development, embedded systems and practical tools.</p></div></div><div class="panel"><h3>Let’s connect.</h3><p>For project enquiries or feedback, reach out by email or visit my GitHub profile.</p><div class="actions"><a class="button primary" href="mailto:contact@khainh96.ggff.net">Email me</a><a class="button" href="https://github.com/khaivn1996">GitHub ↗</a></div><p style="overflow-wrap:anywhere"><a href="mailto:contact@khainh96.ggff.net">contact@khainh96.ggff.net</a></p></div></section>
-<footer class="footer"><span>© <span id="year">2026</span> KhaiIT · Built with HTML, CSS &amp; JavaScript</span><a href="https://github.com/khaivn1996">GitHub profile ↗</a></footer>
-</main>
-<script>
-'use strict';
-const $=id=>document.getElementById(id);
-const theme=$('theme');
-function activeTheme(){return document.documentElement.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}
-function syncTheme(){theme.textContent=activeTheme()==='dark'?'☀':'☾';theme.setAttribute('aria-label',activeTheme()==='dark'?'Switch to light theme':'Switch to dark theme')}
-syncTheme();theme.addEventListener('click',()=>{const next=activeTheme()==='dark'?'light':'dark';document.documentElement.dataset.theme=next;try{localStorage.setItem('khai-theme',next)}catch{}syncTheme()});matchMedia('(prefers-color-scheme: dark)').addEventListener('change',syncTheme);
-let category='all';const projectCards=[...document.querySelectorAll('.project')];
-function filterProjects(){const q=$('project-search').value.trim().toLowerCase();let count=0;for(const card of projectCards){const show=(category==='all'||card.dataset.category.split(' ').includes(category))&&card.textContent.toLowerCase().includes(q);card.hidden=!show;if(show)count++}$('project-count').textContent=`${count} ${count===1?'project':'projects'}`;$('project-empty').hidden=count!==0}
-$('project-search').addEventListener('input',filterProjects);$('filters').addEventListener('click',e=>{const btn=e.target.closest('button[data-filter]');if(!btn)return;category=btn.dataset.filter;for(const b of $('filters').querySelectorAll('button'))b.setAttribute('aria-pressed',String(b===btn));filterProjects()});
-let repositories=[],loaded=false,busy=false,loadError='';
-const owner='khaivn1996';
-function element(tag,cls,value){const el=document.createElement(tag);if(cls)el.className=cls;if(value!==undefined)el.textContent=value;return el}
-function renderRepositories(){const list=$('repo-list'),type=$('repo-type').value,q=$('repo-search').value.trim().toLowerCase();list.replaceChildren();if(!loaded){$('repo-status').textContent=busy?'Loading public repositories…':loadError||'Public repository directory is unavailable.';return}const matches=repositories.filter(r=>(type==='all'||(type==='fork'?r.fork:!r.fork))&&[r.name,r.description,r.language].filter(Boolean).join(' ').toLowerCase().includes(q));const fragment=document.createDocumentFragment();for(const r of matches){const card=element('article','repo'),link=element('a','',r.name+' ↗');link.href='https://github.com/'+owner+'/'+encodeURIComponent(r.name);card.append(link,element('p','',r.description||'No description provided.'));const meta=element('div','repo-meta');if(r.language)meta.append(element('span','',r.language));if(r.fork)meta.append(element('span','','Fork'));if(r.archived)meta.append(element('span','','Archived'));meta.append(element('span','','★ '+String(r.stargazers_count||0)));card.append(meta);fragment.append(card)}list.append(fragment);$('repo-status').textContent=(busy?'Refreshing… · ':loadError?loadError+' · ':'')+`${matches.length} of ${repositories.length} public repositories${matches.length?'':' · No matches'}`}
-async function loadRepositories(){if(busy)return;busy=true;loadError='';$('refresh').disabled=true;renderRepositories();const controller=new AbortController();const timeout=setTimeout(()=>controller.abort(),12000);try{const found=[];for(let page=1;page<=20;page++){const url=`https://api.github.com/users/${owner}/repos?type=owner&sort=updated&direction=desc&per_page=100&page=${page}`;const response=await fetch(url,{headers:{Accept:'application/vnd.github+json'},signal:controller.signal});if(!response.ok)throw new Error(`HTTP ${response.status}`);const data=await response.json();if(!Array.isArray(data))throw new Error('Invalid response');for(const r of data){if(r&&r.private===false&&r.owner?.login?.toLowerCase()===owner&&typeof r.name==='string'&&typeof r.fork==='boolean')found.push(r)}if(data.length<100)break;if(page===20)throw new Error('Pagination limit')}repositories=[...new Map(found.map(r=>[r.name,r])).values()];loaded=true}catch{loadError='Could not load GitHub data. Try Refresh or View on GitHub.'}finally{clearTimeout(timeout);busy=false;$('refresh').disabled=false;renderRepositories()}}
-$('repo-search').addEventListener('input',renderRepositories);$('repo-type').addEventListener('change',renderRepositories);$('refresh').addEventListener('click',loadRepositories);$('year').textContent=new Date().getFullYear();loadRepositories();
-</script>
+  <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="symbols">
+    <symbol id="git" viewBox="0 0 24 24">
+      <path fill="currentColor" d="M12 .65A11.6 11.6 0 0 0 8.33 23.26c.58.1.8-.25.8-.56v-2.18c-3.24.7-3.92-1.38-3.92-1.38-.53-1.35-1.29-1.7-1.29-1.7-1.06-.72.08-.71.08-.71 1.17.08 1.78 1.2 1.78 1.2 1.04 1.77 2.72 1.26 3.39.96.1-.75.41-1.26.74-1.55-2.58-.29-5.3-1.29-5.3-5.73 0-1.27.45-2.3 1.2-3.12-.12-.29-.52-1.47.11-3.07 0 0 .98-.32 3.2 1.18a11.1 11.1 0 0 1 5.81 0c2.21-1.5 3.19-1.18 3.19-1.18.63 1.6.23 2.78.11 3.07.75.82 1.2 1.85 1.2 3.12 0 4.45-2.72 5.43-5.31 5.72.42.36.79 1.07.79 2.16v3.21c0 .31.21.67.8.56A11.6 11.6 0 0 0 12 .65Z"/>
+    </symbol>
+    <symbol id="folder" viewBox="0 0 20 16">
+      <path fill="currentColor" d="M0 1h1V0h7v1h1v1h9v1h1v3h1v3h-1v3h-1v3h-1v1H1v-1H0z"/>
+      <path fill="#fff" opacity=".65" d="M1 2V1h6v1h1v1h9v1H7V3H6V2z"/>
+      <path fill="#173454" d="M2 5h16v1H4v3H3v3H2z"/>
+      <path fill="#fff" opacity=".35" d="M4 6h15v1H4z"/>
+      <path fill="#152952" opacity=".33" d="M2 14h15v1H2z"/>
+    </symbol>
+    <symbol id="chip" viewBox="0 0 20 20">
+      <path fill="currentColor" fill-rule="evenodd" d="M3 3h14v14H3zm2 2v10h10V5zm2 2h6v6H7zM5 0h2v3H5zm4 0h2v3H9zm4 0h2v3h-2zM5 17h2v3H5zm4 0h2v3H9zm4 0h2v3h-2zM0 5h3v2H0zm0 4h3v2H0zm0 4h3v2H0zm17-8h3v2h-3zm0 4h3v2h-3zm0 4h3v2h-3z"/>
+    </symbol>
+    <symbol id="heart" viewBox="0 0 16 14">
+      <path fill="#fd7798" d="M2 0h4v1h1v1h2V1h1V0h4v1h1v1h1v5h-2v2h-2v2h-2v2H9v1H7v-1H6v-2H4V9H2V7H0V2h1V1h1z"/>
+      <path fill="#ffd3df" d="M2 2h3v1H3v2H2z"/>
+    </symbol>
+  </svg>
+  <a class="skip" href="#projects" data-en="Skip to projects">Đến phần dự án</a>
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="#home"><img src="assets/mascot.svg" width="35" height="32" alt=""><span>Khai<span>IT</span></span></a>
+      <nav id="navigation" aria-label="Điều hướng chính" data-label="Main navigation">
+        <a href="#home" aria-current="location" data-en="Home">Trang chủ</a>
+        <a href="#projects" data-en="Projects">Dự án</a>
+        <a href="#stack" data-en="Skills">Kỹ năng</a>
+        <a href="#repositories" data-en="Repositories">Kho mã</a>
+        <a href="#about" data-en="About me">Về mình</a>
+        <a href="#contact" data-en="Contact">Liên hệ</a>
+      </nav>
+      <div class="controls">
+        <button type="button" id="theme" aria-label="Đổi giao diện">
+          <svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4M17.6 17.6 19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></g>
+            <path class="moon" d="M20.9 13A9 9 0 0 1 11 3.1 9 9 0 1 0 20.9 13Z"/>
+          </svg>
+        </button>
+        <div class="languages" role="group" aria-label="Ngôn ngữ" data-label="Language">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.2" ry="10"/><path d="M2 12h20"/>
+          </svg>
+          <button type="button" lang="vi" aria-pressed="true" aria-label="Tiếng Việt">VI</button>
+          <span aria-hidden="true">/</span>
+          <button type="button" lang="en" aria-pressed="false" aria-label="English">EN</button>
+        </div>
+        <button type="button" id="menu" aria-label="Menu" aria-controls="navigation" aria-expanded="false"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+  <main id="main">
+    <section id="home" class="hero" aria-labelledby="name">
+      <div class="scene"></div>
+      <div class="wrap intro">
+        <div class="hi">
+          <img alt="" width="32" height="32" src="assets/wave.svg">
+          <span data-en="Hi, I’m">Xin chào, mình là</span>
+        </div>
+        <h1 id="name"><img src="assets/khaiit.svg" width="460" height="100" alt="KhaiIT"><span aria-hidden="true"></span></h1>
+        <p data-en="I build software, connect IoT devices and use AI to make everyday tasks easier.">Mình phát triển phần mềm, kết nối thiết bị IoT và ứng dụng AI vào công việc hằng ngày.</p>
+        <div class="actions">
+          <a class="btn primary" href="#projects">
+            <svg width="21" height="21" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 20V4h6l3 3h9v4M3 20l3-9h17l-3 9z"/></svg>
+            <span data-en="View projects">Xem dự án</span>
+          </a>
+          <a class="btn secondary" href="https://github.com/khaivn1996" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#git"/></svg>GitHub</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects" class="wrap section" aria-labelledby="project-title">
+      <div class="section-top">
+        <h2 id="project-title"><svg class="pixel folder" aria-hidden="true"><use href="#folder"/></svg><span data-en="Featured projects">Dự án nổi bật</span></h2>
+        <span id="project-count" role="status"></span>
+        <div class="filters" role="group" aria-label="Lọc dự án" data-label="Filter projects">
+          <button type="button" data-filter="all" aria-pressed="true" data-en="All">Tất cả</button>
+          <button type="button" data-filter="android" aria-pressed="false">Android</button>
+          <button type="button" data-filter="iot" aria-pressed="false">IoT</button>
+          <button type="button" data-filter="web" aria-pressed="false">Web</button>
+          <button type="button" data-filter="desktop" aria-pressed="false">Desktop</button>
+          <button type="button" data-filter="ai" aria-pressed="false">AI</button>
+          <button type="button" data-filter="automation" aria-pressed="false" data-en="Automation">Tự động hóa</button>
+        </div>
+        <label class="search-field">
+          <svg class="magnifier" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+          <input type="search" id="project-search" aria-label="Tìm dự án hoặc công nghệ" data-label="Search projects or technologies" placeholder="Tìm dự án" autocomplete="off">
+        </label>
+      </div>
+      <div class="grid"></div>
+      <p id="project-empty" hidden data-en="No projects match. Try a different keyword or category.">Không có dự án phù hợp. Hãy thử từ khóa hoặc nhóm khác.</p>
+      <noscript>
+        <style>.filters,.search-field,.repo-controls,.languages,#theme,#menu{display:none}</style>
+        <ul>
+          <li><strong>KhaiRC</strong> — Điều khiển quạt, máy lạnh và ổ cắm từ một ứng dụng Android. <a class="text-link" href="https://github.com/khaivn1996/KhaiRC">Android</a> · <a class="text-link" href="https://github.com/khaivn1996/KhaiRC-ESP32-Hub">ESP32 Hub</a></li>
+          <li><strong>Real-Time Translator</strong> — Dịch âm thanh trên máy tính thành phụ đề tiếng Việt theo thời gian thực. <a class="text-link" href="https://github.com/khaivn1996/Real-Time-Translator">GitHub</a></li>
+          <li><strong>KWallet</strong> — Theo dõi thu chi theo từng ví và xem báo cáo tài chính cá nhân. <a class="text-link" href="https://github.com/khaivn1996/qlct_fe">Frontend</a> · <a class="text-link" href="https://github.com/khaivn1996/qlct_be">Backend</a></li>
+          <li><strong>Hi75C Pro RGB</strong> — Điều chỉnh đèn RGB của từng phím trên bàn phím LEOBOG Hi75C Pro. <a class="text-link" href="https://github.com/khaivn1996/Hi75CProArtemisNativeRGB">GitHub</a></li>
+          <li><strong>SRT AI Translator</strong> — Dịch phụ đề SRT với bảng thuật ngữ riêng cho từng bộ phim. <a class="text-link" href="https://github.com/khaivn1996/srt-ai-translator">GitHub</a></li>
+          <li><strong>KhaiUSAGE</strong> — Xem hạn mức Claude Code ngay trên thanh tác vụ Windows 11. <a class="text-link" href="https://github.com/khaivn1996/Kusage">GitHub</a></li>
+          <li><strong>KhaiRC ESP32 Hub</strong> — Bộ điều khiển hồng ngoại qua Wi-Fi cho các thiết bị trong nhà. <a class="text-link" href="https://github.com/khaivn1996/KhaiRC-ESP32-Hub">Firmware</a> · <a class="text-link" href="https://github.com/khaivn1996/KhaiRC">Android</a></li>
+          <li><strong>SPX Label Studio</strong> — Tạo và in nhãn vận đơn SPX 50 × 30 mm ngay trên trình duyệt. <a class="text-link" href="https://spx.khaiit96.cv/">Mở ứng dụng</a></li>
+          <li><strong>KTimer</strong> — Giữ đồng hồ nổi trên màn hình khi chuyển sang cửa sổ khác. <a class="text-link" href="https://github.com/khaivn1996/KTimer">GitHub</a></li>
+          <li><strong>QLNS</strong> — Ứng dụng quản lý nhân sự trên nền web, viết bằng PHP. <a class="text-link" href="https://github.com/khaivn1996/QLNS">GitHub</a></li>
+          <li><strong>HRM Workspace Rules</strong> — Tập hợp hướng dẫn và quy trình dùng AI khi phát triển phần mềm HRM. <a class="text-link" href="https://github.com/khaivn1996/hrm-workflow">GitHub</a></li>
+        </ul>
+      </noscript>
+    </section>
+
+    <section id="stack" class="wrap section" aria-labelledby="skills-title">
+      <h2 id="skills-title"><svg class="pixel chip" aria-hidden="true"><use href="#chip"/></svg><span data-en="Skills & tools">Kỹ năng &amp; công cụ</span></h2>
+      <div class="skill-list" id="skills">
+        <div><h3 data-en="Mobile">Di động</h3><p>Android&nbsp;· Kotlin&nbsp;· Jetpack Compose&nbsp;· Material 3</p></div>
+        <div><h3 data-en="Embedded systems & IoT">Hệ thống nhúng &amp; IoT</h3><p>ESP32-S3&nbsp;· C++&nbsp;· Arduino&nbsp;· PlatformIO&nbsp;· USB HID</p></div>
+        <div><h3 data-en="Web & backend">Web &amp; máy chủ</h3><p>TypeScript&nbsp;· Vue 3&nbsp;· NestJS&nbsp;· PHP&nbsp;· REST APIs&nbsp;· Web Bluetooth</p></div>
+        <div><h3 data-en="Data">Dữ liệu</h3><p>Prisma&nbsp;· SQLite&nbsp;· SQL Server</p></div>
+        <div><h3 data-en="AI & desktop apps">AI &amp; ứng dụng máy tính</h3><p>JavaScript&nbsp;· Python&nbsp;· Ollama&nbsp;· Gemini API&nbsp;· C#&nbsp;· .NET&nbsp;· WPF</p></div>
+        <div><h3 data-en="Infrastructure">Hạ tầng</h3><p>Linux&nbsp;· OpenWrt&nbsp;· Git&nbsp;· GitHub&nbsp;· Cloudflare&nbsp;· Vercel</p></div>
+      </div>
+    </section>
+
+    <section id="repositories" class="wrap section" aria-labelledby="repo-title">
+      <div class="section-top">
+        <h2 id="repo-title"><svg class="pixel" aria-hidden="true"><use href="#git"/></svg><span data-en="Public repositories">Kho mã công khai</span></h2>
+        <a class="text-link" href="https://github.com/khaivn1996?tab=repositories" target="_blank" rel="noopener noreferrer" data-en="View on GitHub">Xem trên GitHub</a>
+      </div>
+      <div class="repo-controls">
+        <input type="search" id="repo-search" placeholder="Tìm kho mã, ngôn ngữ…" aria-label="Tìm kho mã công khai" data-label="Search public repositories" autocomplete="off">
+        <div class="select-box">
+          <select id="repo-type" aria-label="Loại kho mã" data-label="Repository type">
+            <option value="nonfork" data-en="Non-fork repositories">Kho gốc</option>
+            <option value="fork" data-en="Forks">Bản fork</option>
+            <option value="all" data-en="All public repositories">Tất cả kho công khai</option>
+          </select>
+        </div>
+        <button class="btn secondary" type="button" id="refresh" data-en="Refresh">Làm mới</button>
+      </div>
+      <p id="repo-status" role="status"></p>
+      <div id="repo-list"></div>
+      <button type="button" id="more-repos" class="text-link" hidden aria-controls="repo-list" aria-expanded="false"></button>
+      <noscript>Bật JavaScript để cập nhật danh sách kho mã hoặc xem trực tiếp trên GitHub.</noscript>
+    </section>
+
+    <section id="about" class="wrap section" aria-labelledby="about-title">
+      <div>
+        <h2 id="about-title"><svg class="pixel heart" aria-hidden="true"><use href="#heart"/></svg><span data-en="About me">Về mình</span></h2>
+        <p data-en="I work in IT in Vietnam. Most of my projects start with something I want to do more easily, like turning on the air conditioner from my phone or following a video without subtitles.">Mình làm IT ở Việt Nam. Nhiều dự án của mình bắt đầu từ một việc rất cụ thể, như bật máy lạnh bằng điện thoại hay xem một video chưa có phụ đề tiếng Việt.</p>
+        <p data-en="I share my code on GitHub. If you’ve tried a project and have an idea or found a bug, you can open an issue in its repository.">Mình chia sẻ mã nguồn trên GitHub. Nếu bạn đã dùng thử và có góp ý hoặc gặp lỗi, hãy mở một issue trong kho mã của dự án đó.</p>
+      </div>
+      <a class="btn secondary" href="https://github.com/khaivn1996?tab=repositories" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#git"/></svg><span data-en="All repositories">Tất cả kho mã</span></a>
+    </section>
+    <section id="contact" class="wrap section" aria-labelledby="contact-title">
+      <div>
+        <h2 id="contact-title" data-en="Get in touch">Liên hệ</h2>
+        <p data-en="Have a project in mind or feedback about one of my tools? Send me an email.">Bạn có ý tưởng cho một dự án hoặc muốn góp ý về công cụ mình viết? Hãy gửi email cho mình.</p>
+        <div class="actions">
+          <a class="btn primary" href="mailto:contact@khaiit96.cv">contact@khaiit96.cv</a>
+          <a class="btn secondary" href="https://github.com/khaivn1996" rel="noopener noreferrer" target="_blank"><svg aria-hidden="true"><use href="#git"/></svg>GitHub</a>
+        </div>
+      </div>
+      <div class="art art-11" aria-hidden="true"></div>
+    </section>
+  </main>
+  <footer class="wrap"><span>© <span id="year">2026</span> KhaiIT</span><a href="#home" data-en="Back to top">Về đầu trang</a></footer>
+  <dialog aria-labelledby="detail-title">
+    <div class="detail">
+      <button type="button" class="close" aria-label="Đóng" data-label="Close" autofocus>
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m5 5 14 14M5 19 19 5"/></svg>
+      </button>
+      <div class="art"></div>
+      <div class="detail-body"><h2 id="detail-title"></h2><div class="tags"></div><p></p><div class="actions"></div></div>
+    </div>
+  </dialog>
 </body>
 </html>
