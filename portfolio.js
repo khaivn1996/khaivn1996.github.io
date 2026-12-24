@@ -118,16 +118,19 @@ function tags(project) {
 
 const projectSearch = one("#project-search");
 const normalize = value => value.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/g,"d");
+const categoryLabels = new Map([...all(".filters button")].map(button => [button.dataset.filter, button.textContent]));
 const searchableProjects = projects.map(project => normalize([
   project.name, project.category, project.keywords, ...project.tags, ...project.summary,
+  ...project.category.split(" ").map(category => categoryLabels.get(category)),
   ...project.detail, ...(project.links || []).flat()
 ].join(" ")));
 
 function renderProjects() {
-  const query = normalize(projectSearch.value.trim());
+  const query = normalize(projectSearch.value.trim()).replace(/\s+/g, " ");
   grid.innerHTML = projects.map((project, index) => {
-    if (filter !== "all" && !project.category.split(" ").includes(filter)) return "";
-    if (!searchableProjects[index].includes(query)) return "";
+    const categories = project.category.split(" ");
+    if (filter !== "all" && !categories.includes(filter)) return "";
+    if (query === "ai" ? !categories.includes("ai") : !searchableProjects[index].includes(query)) return "";
     const action = translate(["Chi tiết dự án", "Project details"]);
     return `<article class="card">
       <div class="art art-${index}"></div>
@@ -199,10 +202,19 @@ function showMenu(open) {
 }
 menu.addEventListener("click", () => showMenu(!navigation.classList.contains("opened")));
 document.addEventListener("click", event => { if (!menu.contains(event.target)) showMenu(false); });
-document.addEventListener("focusin", event => { if (!event.target.closest("header")) showMenu(false); });
+document.addEventListener("focusin", event => {
+  if (event.target !== menu && !navigation.contains(event.target)) showMenu(false);
+});
 document.addEventListener("keydown", event => {
-  if (event.key === "Escape" && navigation.classList.contains("opened")) {
+  if (!navigation.classList.contains("opened")) return;
+  if (event.key === "Escape") {
     showMenu(false);
+    menu.focus();
+  } else if (event.key === "Tab" && !event.shiftKey && event.target === menu) {
+    event.preventDefault();
+    anchors[0].focus();
+  } else if (event.key === "Tab" && event.shiftKey && event.target === anchors[0]) {
+    event.preventDefault();
     menu.focus();
   }
 });
@@ -350,4 +362,19 @@ moreRepos.addEventListener("click", () => {
 });
 one("#year").textContent = new Date().getFullYear();
 changeLanguage(language);
-loadRepositories();
+
+// The first repository render can move the sections below it. Respect manual navigation while it loads.
+const initialLayout = new AbortController();
+const watch = {passive:true, signal:initialLayout.signal};
+let pendingHash = location.hash;
+window.addEventListener("hashchange", () => { pendingHash = location.hash; }, watch);
+for (const type of ["wheel", "touchstart", "pointerdown", "keydown"]) {
+  window.addEventListener(type, () => { pendingHash = ""; }, watch);
+}
+loadRepositories().then(() => document.fonts.ready).then(() => {
+  initialLayout.abort();
+  if (pendingHash === "#about" || pendingHash === "#contact") {
+    one(pendingHash).scrollIntoView({behavior:"instant"});
+    updateNavigation();
+  }
+});
