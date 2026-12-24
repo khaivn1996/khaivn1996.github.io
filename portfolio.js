@@ -367,14 +367,30 @@ changeLanguage(language);
 const initialLayout = new AbortController();
 const watch = {passive:true, signal:initialLayout.signal};
 let pendingHash = location.hash;
+const rootStyle = document.documentElement.style;
+if (pendingHash === "#about" || pendingHash === "#contact") {
+  rootStyle.scrollBehavior = "auto";
+  rootStyle.overflowAnchor = "none";
+}
+function restoreScrolling() {
+  rootStyle.removeProperty("scroll-behavior");
+  rootStyle.removeProperty("overflow-anchor");
+}
 window.addEventListener("hashchange", () => { pendingHash = location.hash; }, watch);
 for (const type of ["wheel", "touchstart", "pointerdown", "keydown"]) {
-  window.addEventListener(type, () => { pendingHash = ""; }, watch);
+  window.addEventListener(type, () => {
+    pendingHash = "";
+    restoreScrolling();
+  }, watch);
 }
-loadRepositories().then(() => document.fonts.ready).then(() => {
+const pageLoaded = new Promise(resolve => window.addEventListener("load", resolve, {once:true}));
+Promise.all([loadRepositories(), pageLoaded]).then(async () => {
+  await document.fonts.ready;
+  await new Promise(requestAnimationFrame);
   initialLayout.abort();
   if (pendingHash === "#about" || pendingHash === "#contact") {
     one(pendingHash).scrollIntoView({behavior:"instant"});
     updateNavigation();
   }
+  restoreScrolling();
 });
