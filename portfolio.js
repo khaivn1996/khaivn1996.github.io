@@ -1,6 +1,6 @@
 const projects = [
   {
-    name: "KhaiRC", category: "android iot", tags: ["Kotlin", "ESP32-S3", "C++"], keywords: "Smart Home Ecosystem Jetpack Compose Material 3 WOL IR",
+    name: "KhaiRC", featured: true, category: "android iot", tags: ["Kotlin", "ESP32-S3", "C++"], keywords: "Smart Home Ecosystem Jetpack Compose Material 3 WOL IR",
     summary: ["Điều khiển quạt, máy lạnh và ổ cắm từ một ứng dụng Android.", "Control fans, air conditioners and power outlets from one Android app."],
     detail: [
       "KhaiRC dùng hồng ngoại trên điện thoại hoặc qua hub ESP32-S3 để điều khiển thiết bị trong nhà. Ứng dụng cũng có thể gửi lệnh đánh thức máy tính qua mạng nội bộ và điều khiển ổ cắm qua Tuya Cloud. Với thiết bị hồng ngoại một chiều, ứng dụng chỉ ước tính trạng thái sau khi gửi lệnh.",
@@ -9,16 +9,16 @@ const projects = [
     links: [["KhaiRC", "Android"], ["KhaiRC-ESP32-Hub", "ESP32 Hub"]]
   },
   {
-    name: "Real-Time Translator", category: "ai desktop", tags: ["Python", "Ollama", "Whisper"],
+    name: "Real-Time Translator", featured: true, category: "ai desktop", tags: ["Python", "Ollama", "Whisper"],
     summary: ["Dịch âm thanh trên máy tính thành phụ đề tiếng Việt theo thời gian thực.", "Turn PC audio into live Vietnamese subtitles."],
     detail: [
-      "Ứng dụng thu âm thanh đang phát trên Windows, nhận dạng lời nói và hiển thị bản dịch ngay trên màn hình. Bạn có thể dùng Ollama để dịch trên máy hoặc kết nối với Gemini. Chế độ thuyết minh đọc bản dịch tiếng Việt cùng với âm thanh gốc.",
-      "The app captures Windows audio, transcribes speech and displays a translation over the current window. It can translate locally with Ollama or connect to Gemini. An optional voice-over reads the Vietnamese translation alongside the original audio."
+      "Đây là bản fork từ dự án của HaiHoang-AI. Ứng dụng thu âm thanh đang phát trên Windows, nhận dạng lời nói và hiển thị bản dịch ngay trên màn hình. Bạn có thể dùng Ollama để dịch trên máy hoặc kết nối với Gemini. Chế độ thuyết minh đọc bản dịch tiếng Việt cùng với âm thanh gốc.",
+      "This is a fork of HaiHoang-AI’s project. The app captures Windows audio, transcribes speech and displays a translation over the current window. It can translate locally with Ollama or connect to Gemini. An optional voice-over reads the Vietnamese translation alongside the original audio."
     ],
     links: [["Real-Time-Translator"]]
   },
   {
-    name: "KWallet", category: "web", keywords: "full-stack", tags: ["Vue 3", "NestJS", "SQLite"],
+    name: "KWallet", featured: true, category: "web", keywords: "full-stack", tags: ["Vue 3", "NestJS", "SQLite"],
     summary: ["Theo dõi thu chi theo từng ví và xem báo cáo tài chính cá nhân.", "Track income and spending across wallets and review personal finance reports."],
     detail: [
       "KWallet giúp bạn ghi lại giao dịch, phân loại khoản thu chi và xem báo cáo để biết tiền đã được dùng vào việc gì. Phần giao diện viết bằng Vue 3 và TypeScript. Máy chủ dùng NestJS và Prisma để lưu dữ liệu trong SQLite.",
@@ -139,10 +139,13 @@ function renderProjects() {
     const phrase = terms.filter(term => !keywords.includes(term)).join(" ");
     if (!description.includes(phrase)) return "";
     const action = translate(["Chi tiết dự án", "Project details"]);
+    const badge = project.featured
+      ? `<span class="featured" id="featured-${index}"><svg class="pixel" aria-hidden="true"><use href="#star"/></svg>${translate(["Nổi bật", "Featured"])}</span>`
+      : "";
     return `<article class="card">
-      <div class="art art-${index}"></div>
+      <div class="art art-${index}">${badge}</div>
       <div class="card-body">
-        <h3><button type="button" data-index="${index}" aria-haspopup="dialog" aria-label="${action} · ${project.name}">${project.name}<span class="plus" aria-hidden="true"></span></button></h3>
+        <h3><button type="button" data-index="${index}" aria-haspopup="dialog" aria-label="${action} · ${project.name}"${project.featured ? ` aria-describedby="featured-${index}"` : ""}>${project.name}<span class="plus" aria-hidden="true"></span></button></h3>
         <p>${translate(project.summary)}</p>
         <div class="tags">${tags(project)}</div>
       </div>
@@ -387,7 +390,7 @@ function renderRepositories() {
     ? count + "/" + repositories.length + translate([" kho công khai", " public repositories"])
     : translate(["Không có kho mã phù hợp.", "No matching repositories."]);
   const source = repositories === fallbackRepos
-    ? translate(["Danh sách dự phòng từ các dự án nổi bật", "Backup list from featured projects"])
+    ? translate(["Danh sách dự phòng từ các dự án", "Backup list from portfolio projects"])
     : loadError ? translate(["Dữ liệu từ lần tải thành công gần nhất", "Last successful results"]) : "";
   repoStatus.textContent = [notice, source, summary].filter(Boolean).join(" · ");
   const dateFormat = new Intl.DateTimeFormat(language === "vi" ? "vi-VN" : "en-GB", {day:"2-digit",month:"2-digit",year:"numeric"});
