@@ -25,10 +25,14 @@
     try { preferredTheme = localStorage.getItem("khai-theme"); } catch {}
     if (!["light","dark"].includes(preferredTheme)) preferredTheme = null;
     document.documentElement.dataset.theme = preferredTheme || (systemTheme.matches ? "dark" : "light");
+    if (location.hash === "#about" || location.hash === "#contact") {
+      document.documentElement.style.scrollBehavior = "auto";
+      document.documentElement.style.overflowAnchor = "none";
+    }
   </script>
   <link rel="preload" href="assets/inter-regular.woff" as="font" type="font/woff" crossorigin>
   <link rel="stylesheet" href="style.css">
-  <script src="portfolio.js" defer></script>
+  <script src="portfolio.js?v=9b29186053" defer></script>
 </head>
 <body>
   <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="symbols">

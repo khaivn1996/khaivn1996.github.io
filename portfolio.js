@@ -368,10 +368,6 @@ const initialLayout = new AbortController();
 const watch = {passive:true, signal:initialLayout.signal};
 let pendingHash = location.hash;
 const rootStyle = document.documentElement.style;
-if (pendingHash === "#about" || pendingHash === "#contact") {
-  rootStyle.scrollBehavior = "auto";
-  rootStyle.overflowAnchor = "none";
-}
 function restoreScrolling() {
   rootStyle.removeProperty("scroll-behavior");
   rootStyle.removeProperty("overflow-anchor");
