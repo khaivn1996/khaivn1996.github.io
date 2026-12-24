@@ -118,12 +118,21 @@ body:has(dialog[open]){overflow:hidden}
 dialog{background:var(--panel);padding:0;color:var(--ink);border:1px solid #36394e;border-radius:1rem;width:min(36rem,92vw);max-height:90dvh;box-shadow:0 12px 60px #01041488}
 dialog::backdrop{background:#040611c9;backdrop-filter:blur(6px)}
 .close{position:absolute;z-index:1;top:.9rem;right:.9rem;background:#090b16ee;border:1px solid #ffffff4d;width:2.6rem;height:2.6rem;border-radius:50%;display:grid;place-items:center}
+@supports (width:1cqi){
+  dialog{container-type:inline-size;scroll-padding-top:4.5rem}
+  .close{position:sticky;margin:0 .9rem -2.6rem auto}
+  /* Keep the bottom 4.4rem of the 2:1 cover behind the close button. */
+  .detail .art{position:sticky;top:calc(4.4rem - 50cqi)}
+}
 .close:hover{color:var(--mint);border-color:var(--mint)}
 dialog .close:focus-visible{outline-color:white;outline-offset:-5px}
 .detail-body{padding:1.65rem 1.85rem 1.9rem}
 .detail-body h2{font-size:1.8rem}
 .detail-body .tags{margin:.8rem 0 1.15rem}
-.detail-body p{line-height:1.75}
+.detail-body h3{font-size:1rem;letter-spacing:-.01em;margin-bottom:.25rem}
+.detail-body p{line-height:1.6}
+.detail-body p+h3{margin-top:.9rem}
+#detail-evidence{text-decoration:underline;text-underline-offset:.2em}
 .detail-body .actions{margin-top:1.4rem}
 .detail-body .btn{min-height:2.8rem;padding:.75rem 1rem}
 #copy-link{display:flex;align-items:center;gap:.5rem;margin-top:.9rem;min-height:2.5rem}

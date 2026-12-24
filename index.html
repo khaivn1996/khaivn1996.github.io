@@ -31,8 +31,8 @@
     }
   </script>
   <link rel="preload" href="assets/inter-regular.woff" as="font" type="font/woff" crossorigin>
-  <link rel="stylesheet" href="style.css?v=8875916fb6">
-  <script src="portfolio.js?v=97f6ff70a8" defer></script>
+  <link rel="stylesheet" href="style.css?v=5e0fb3cd41">
+  <script src="portfolio.js?v=654c970648" defer></script>
 </head>
 <body>
   <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="symbols">
@@ -210,7 +210,14 @@
       </button>
       <div class="art"></div>
       <div class="detail-body">
-        <h2 id="detail-title"></h2><div class="tags"></div><p id="detail-summary"></p><div class="actions"></div>
+        <h2 id="detail-title"></h2><div class="tags"></div>
+        <h3 data-en="Problem">Bài toán</h3>
+        <p id="detail-summary"></p>
+        <h3 data-en="Approach">Cách triển khai</h3>
+        <p id="detail-method"></p>
+        <h3 data-en="Result">Kết quả</h3>
+        <p><span id="detail-result"></span> <a id="detail-evidence" class="text-link" target="_blank" rel="noopener noreferrer" hidden></a></p>
+        <div class="actions"></div>
         <button type="button" class="text-link" id="copy-link" aria-labelledby="copy-label">
           <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg>
           <span id="copy-label" aria-live="polite"></span>

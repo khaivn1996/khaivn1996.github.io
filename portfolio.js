@@ -2,99 +2,193 @@ const projects = [
   {
     name: "KhaiRC", featured: true, category: "android iot", tags: ["Kotlin", "ESP32-S3", "C++"], keywords: "Smart Home Ecosystem Jetpack Compose Material 3 WOL IR",
     summary: ["Điều khiển quạt, máy lạnh và ổ cắm từ một ứng dụng Android.", "Control fans, air conditioners and power outlets from one Android app."],
-    detail: [
-      "KhaiRC dùng hồng ngoại trên điện thoại hoặc qua hub ESP32-S3 để điều khiển thiết bị trong nhà. Ứng dụng cũng có thể gửi lệnh đánh thức máy tính qua mạng nội bộ và điều khiển ổ cắm qua Tuya Cloud. Với thiết bị hồng ngoại một chiều, ứng dụng chỉ ước tính trạng thái sau khi gửi lệnh.",
-      "KhaiRC controls home appliances over infrared, either from a phone or through an ESP32-S3 hub. It also sends Wake-on-LAN packets to a PC and controls outlets through Tuya Cloud. For one-way infrared devices, the app can only estimate the device state after a command."
+    problem: [
+      "Quạt, máy lạnh và ổ cắm dùng các bộ điều khiển khác nhau. Mình muốn gom chúng vào một ứng dụng.",
+      "I wanted one Android app to control the fans, air conditioners and power outlets at home."
     ],
+    detail: [
+      "Ứng dụng viết bằng Kotlin gửi lệnh hồng ngoại từ điện thoại hoặc qua hub ESP32-S3. KhaiRC cũng hỗ trợ Tuya Cloud và đánh thức máy tính qua mạng nội bộ.",
+      "The Kotlin app sends infrared commands directly or through an ESP32-S3 hub. It also supports Tuya Cloud and Wake-on-LAN."
+    ],
+    result: [
+      "Trên LAN và 4G, KhaiRC bật tắt ổ cắm MiLife 10A và đọc lại đúng trạng thái. Với hồng ngoại một chiều, ứng dụng chỉ ước tính trạng thái.",
+      "On both LAN and 4G, KhaiRC switched a MiLife 10A outlet on and off and confirmed its state. For one-way infrared devices, it can only estimate the state."
+    ],
+    evidence: {url: "https://github.com/khaivn1996/KhaiRC/blob/bb52041a07e77aa4a2f34f7b90145c1674ea9f20/docs/HUB_HTTPS_ANDROID_STAGE1.md", label: ["Biên bản thử nghiệm", "Test report"]},
     links: [["KhaiRC", "Android"], ["KhaiRC-ESP32-Hub", "ESP32 Hub"]]
   },
   {
     name: "Real-Time Translator", featured: true, category: "ai desktop", tags: ["Python", "Ollama", "Whisper"],
     summary: ["Dịch âm thanh trên máy tính thành phụ đề tiếng Việt theo thời gian thực.", "Turn PC audio into live Vietnamese subtitles."],
+    problem: [
+      "Video và cuộc họp trực tuyến không phải lúc nào cũng có phụ đề tiếng Việt.",
+      "Videos and online meetings don’t always come with Vietnamese subtitles."
+    ],
     detail: [
-      "Đây là bản fork từ dự án của HaiHoang-AI. Ứng dụng thu âm thanh đang phát trên Windows, nhận dạng lời nói và hiển thị bản dịch ngay trên màn hình. Bạn có thể dùng Ollama để dịch trên máy hoặc kết nối với Gemini. Chế độ thuyết minh đọc bản dịch tiếng Việt cùng với âm thanh gốc.",
-      "This is a fork of HaiHoang-AI’s project. The app captures Windows audio, transcribes speech and displays a translation over the current window. It can translate locally with Ollama or connect to Gemini. An optional voice-over reads the Vietnamese translation alongside the original audio."
+      "Đây là bản fork từ dự án của HaiHoang-AI. Ứng dụng thu âm thanh Windows qua WASAPI, nhận dạng lời nói bằng Whisper rồi dịch bằng Ollama trên máy hoặc qua API Gemini.",
+      "The app is a fork of HaiHoang-AI’s project. It captures Windows audio via WASAPI, transcribes speech with Whisper and translates locally with Ollama or via the Gemini API."
+    ],
+    result: [
+      "Người xem có thể đọc phụ đề trực tiếp, bật thuyết minh tiếng Việt và xuất bản dịch ở ba định dạng để xem lại.",
+      "Viewers can read live subtitles, turn on Vietnamese voice-over and export the translation in three formats for later use."
     ],
     links: [["Real-Time-Translator"]]
   },
   {
     name: "KWallet", featured: true, category: "web", keywords: "full-stack", tags: ["Vue 3", "NestJS", "SQLite"],
     summary: ["Theo dõi thu chi theo từng ví và xem báo cáo tài chính cá nhân.", "Track income and spending across wallets and review personal finance reports."],
-    detail: [
-      "KWallet giúp bạn ghi lại giao dịch, phân loại khoản thu chi và xem báo cáo để biết tiền đã được dùng vào việc gì. Phần giao diện viết bằng Vue 3 và TypeScript. Máy chủ dùng NestJS và Prisma để lưu dữ liệu trong SQLite.",
-      "KWallet lets you record transactions, organize income and expenses by category, and see where your money went. The interface uses Vue 3 and TypeScript. A NestJS backend stores the data in SQLite through Prisma."
+    problem: [
+      "Khi dùng nhiều ví, mình muốn biết mỗi tháng còn dư bao nhiêu và chi nhiều nhất cho việc gì.",
+      "With several wallets, I wanted to see how much I had left each month and where most of my money went."
     ],
+    detail: [
+      "Máy chủ NestJS dùng Prisma để đọc giao dịch từ SQLite, tính tổng theo tháng và xếp hạng chi tiêu theo nhóm. Vue 3 và TypeScript hiển thị báo cáo.",
+      "Vue 3 and TypeScript display the report. A NestJS API reads transactions from SQLite via Prisma, totals income and expenses by month and ranks spending categories."
+    ],
+    result: [
+      "Với 4 giao dịch mẫu, hàm lập báo cáo tính đúng 3 triệu đồng thu, 1 triệu đồng chi và 2 triệu đồng còn dư. Ăn uống đứng đầu với 750.000 đồng.",
+      "With four sample transactions, the report function returned ₫3 million in income, ₫1 million in expenses and ₫2 million left. Food ranked first at ₫750,000."
+    ],
+    evidence: {url: "https://github.com/khaivn1996/qlct_be/blob/46e7e0436f3e17f9e87acbe30ea6d94a2d0d805b/src/report/report.service.ts", label: ["Mã lập báo cáo", "Report code"]},
     links: [["qlct_fe", "Frontend"], ["qlct_be", "Backend"]]
   },
   {
     name: "Hi75C Pro RGB", category: "desktop iot", keywords: "Hi75C Pro Artemis Native RGB", tags: ["C#", ".NET", "USB HID"],
     summary: ["Điều chỉnh đèn RGB của từng phím trên bàn phím LEOBOG Hi75C Pro.", "Customize the RGB lighting of each key on a LEOBOG Hi75C Pro keyboard."],
-    detail: [
-      "Plugin kết nối trực tiếp bàn phím với Artemis RGB qua cáp USB. Bạn có thể chọn màu riêng cho từng phím, tạo hiệu ứng chuyển màu hoặc để đèn lan ra từ phím vừa nhấn. Plugin tự kết nối lại khi cắm lại cáp. Hiện dự án chỉ hỗ trợ kết nối có dây.",
-      "The plugin connects the keyboard to Artemis RGB over USB. You can set colors by key, apply gradients or trigger ripples as you type. The plugin reconnects when the cable is plugged back in. It currently supports wired connections only."
+    problem: [
+      "Để đèn sáng theo từng phím vừa nhấn, Artemis cần biết vị trí mỗi LED và liên tục gửi màu cho bàn phím.",
+      "To light up individual keys as you type, Artemis needs a map of the LEDs and a continuous stream of color updates."
     ],
+    detail: [
+      "Plugin C# ánh xạ 80 LED sang bố cục phím của Artemis RGB, gửi màu qua USB HID và khôi phục hiệu ứng khi cắm lại cáp.",
+      "The C# plugin maps 80 LEDs to keys in the Artemis RGB app, sends colors over USB HID and restores the effect when the cable is reconnected."
+    ],
+    result: [
+      "Trên Windows, bàn phím duy trì khoảng 20 khung hình/giây qua USB có dây. Plugin chưa hỗ trợ Bluetooth và kết nối 2,4 GHz.",
+      "Wired USB tests on Windows sustained about 20 frames per second with animated effects. Bluetooth and 2.4 GHz wireless are unsupported."
+    ],
+    evidence: {url: "https://github.com/khaivn1996/Hi75CProArtemisNativeRGB/blob/9d241a9b5911158620833c4452605398e73fe171/README.md#status", label: ["Kết quả thử nghiệm", "Test results"]},
     links: [["Hi75CProArtemisNativeRGB"]]
   },
   {
     name: "SRT AI Translator", category: "ai automation", tags: ["Python", "Gemini API", "Pydantic"],
     summary: ["Dịch phụ đề SRT với bảng thuật ngữ riêng cho từng bộ phim.", "Translate SRT subtitles using a glossary for each film."],
-    detail: [
-      "Công cụ dùng Gemini để dịch các tệp phụ đề. Mỗi phim có bảng thuật ngữ, quy tắc chỉnh sửa và bộ nhớ đệm riêng để giữ cách dịch tên nhân vật nhất quán. Khi quá trình dịch bị gián đoạn, bạn có thể chạy lại để tiếp tục từ phần đã lưu.",
-      "This tool uses Gemini to translate subtitle files. Each film keeps its own glossary, overrides and cache so character names stay consistent. If a translation is interrupted, you can run it again to resume from the last checkpoint."
+    problem: [
+      "Tên nhân vật cần nhất quán suốt bộ phim. Nếu mất mạng, mình muốn tiếp tục từ đoạn đang dịch.",
+      "Character names can drift between batches of subtitles, and a lost connection can interrupt a long translation."
     ],
+    detail: [
+      "Python gửi từng nhóm phụ đề cho Gemini. Mỗi phim có bảng thuật ngữ, quy tắc chỉnh sửa và bộ nhớ đệm riêng để tiếp tục từ phần đã lưu.",
+      "Python batches subtitles for Gemini. Each film has its own glossary, overrides and cache so a run can resume from its last checkpoint."
+    ],
+    result: [
+      "Khi đọc và ghi lại 100 mục SRT với bản dịch mẫu, công cụ giữ nguyên cả 100 số thứ tự và khoảng thời gian hiển thị.",
+      "In an offline test with 100 sample translations, the SRT reader and writer preserved every cue number and its start and end times."
+    ],
+    evidence: {url: "https://github.com/khaivn1996/srt-ai-translator/blob/f4c6d023ff4e046c65c53c7ca21fb79441b324de/srt_core.py", label: ["Mã xử lý SRT", "SRT code"]},
     links: [["srt-ai-translator"]]
   },
   {
     name: "KhaiUSAGE", category: "desktop", tags: [".NET", "WPF", "Windows 11"],
     summary: ["Xem hạn mức Claude Code ngay trên thanh tác vụ Windows 11.", "See Claude Code usage limits directly on the Windows 11 taskbar."],
-    detail: [
-      "KhaiUSAGE hiển thị mức sử dụng Claude Code theo hai khoảng thời gian, 5 giờ và một tuần. Thành phần thu thập dữ liệu lấy số liệu từ Claude Code trên máy, còn ứng dụng WPF đưa thông tin lên thanh tác vụ và khay hệ thống.",
-      "KhaiUSAGE displays Claude Code usage for both the five-hour and weekly windows. A local collector receives usage data from Claude Code, and a WPF app shows the figures on the Windows taskbar and in the system tray."
+    problem: [
+      "Khi đang lập trình, mình muốn xem hạn mức Claude Code mà không phải rời cửa sổ đang làm việc.",
+      "I wanted to check my Claude Code limits without leaving the editor."
     ],
+    detail: [
+      "Trình thu thập cục bộ nhận dữ liệu từ Claude Code. Ứng dụng WPF hiển thị mức sử dụng theo khung 5 giờ và theo tuần trên thanh tác vụ Windows 11.",
+      "A local collector receives usage data from Claude Code. The WPF app displays five-hour and weekly usage on the Windows 11 taskbar."
+    ],
+    result: [
+      "Bản 1.0.0 vượt qua cả 673 bài kiểm thử tự động. Trên máy thật, số liệu trong khay hệ thống và trên thanh tác vụ cập nhật khi mở phiên Claude Code mới.",
+      "Version 1.0.0 passed all 673 automated tests. On a Windows PC, the tray and taskbar readings updated after a new Claude Code session started."
+    ],
+    evidence: {url: "https://github.com/khaivn1996/Kusage/blob/7a4e52855f75774666532726ce949bd559cd2a53/docs/reports/PHASE4-REPORT.md", label: ["Báo cáo bản 1.0.0", "Version 1.0.0 report"]},
     links: [["Kusage"]]
   },
   {
     name: "KhaiRC ESP32 Hub", category: "iot web", tags: ["C++", "ESP32-S3", "PlatformIO"],
     summary: ["Bộ điều khiển hồng ngoại qua Wi-Fi cho các thiết bị trong nhà.", "A Wi-Fi hub for infrared control of home appliances."],
-    detail: [
-      "Hub ESP32-S3 nhận lệnh qua mạng rồi phát tín hiệu hồng ngoại đến thiết bị. Bạn có thể điều khiển qua ứng dụng KhaiRC, giao diện web HTTPS hoặc REST API. Hub hỗ trợ tích hợp thiết bị trong mạng nội bộ và cập nhật firmware qua mạng (OTA).",
-      "The ESP32-S3 hub receives network commands and sends infrared signals to home appliances. You can use KhaiRC, the HTTPS web interface or its REST API. The hub supports local device integrations and over-the-air firmware updates."
+    problem: [
+      "Làm sao bật máy lạnh Toshiba khi điện thoại không có bộ phát hồng ngoại?",
+      "How can a phone without an infrared transmitter control a Toshiba air conditioner?"
     ],
+    detail: [
+      "Firmware C++ trên ESP32-S3 nhận lệnh qua Wi-Fi rồi phát hồng ngoại. Hub hỗ trợ ứng dụng Android, giao diện web, REST API và cập nhật firmware qua mạng (OTA).",
+      "The ESP32-S3 receives commands over Wi-Fi from Android or a web interface. Its C++ firmware converts them to infrared signals. The hub also supports a REST API and over-the-air firmware updates."
+    ],
+    result: [
+      "Với firmware 1.0.0, KhaiRC điều khiển được máy lạnh Toshiba qua HTTPS trên LAN. Khi thử qua 4G, ứng dụng kết nối được với hub và bật tắt được ổ cắm MiLife.",
+      "With firmware 1.0.0, the app controlled a Toshiba unit over HTTPS on the LAN. The 4G test confirmed hub connectivity and control of a MiLife outlet."
+    ],
+    evidence: {url: "https://github.com/khaivn1996/KhaiRC/blob/bb52041a07e77aa4a2f34f7b90145c1674ea9f20/docs/HUB_HTTPS_ANDROID_STAGE1.md", label: ["Biên bản thử nghiệm", "Test report"]},
     links: [["KhaiRC-ESP32-Hub", "Firmware"], ["KhaiRC", "Android"]]
   },
   {
     name: "SPX Label Studio", category: "web automation", tags: ["JavaScript", "SVG", "Web Bluetooth"],
     summary: ["Tạo và in nhãn vận đơn SPX 50 × 30 mm ngay trên trình duyệt.", "Create and print 50 × 30 mm SPX shipping labels in your browser."],
+    problem: [
+      "Tem vận đơn chỉ rộng 50 mm. Nếu mã quá dài, các vạch có thể quá mảnh để máy in nhiệt tái hiện rõ.",
+      "A shipping label is only 50 mm wide. A long tracking number can make the bars too narrow for a thermal printer."
+    ],
     detail: [
-      "Công cụ tạo mã vạch CODE128 từ mã vận đơn và dàn trang cho khổ nhãn 50 × 30 mm. Bạn có thể xuất tệp PNG, in từ trình duyệt hoặc gửi nhãn đến máy in Bluetooth tương thích.",
-      "SPX Label Studio generates CODE128 barcodes from tracking numbers and formats them for 50 × 30 mm labels. Export a PNG, print from a browser or send the label to a compatible Bluetooth printer."
+      "JavaScript vẽ mã vạch CODE128 bằng SVG và căn theo điểm in ở 203 DPI. Bạn có thể lưu PNG, in từ trình duyệt hoặc gửi tem qua Web Bluetooth.",
+      "JavaScript draws a CODE128 barcode in SVG and aligns the bars to whole printer dots at 203 DPI. Users can save a PNG, print in the browser or send the label via Web Bluetooth."
+    ],
+    result: [
+      "Với mã mẫu 15 ký tự, bản xem trước trên tem 50 × 30 mm hiển thị mã vạch rộng 41,8 mm. Vạch hẹp nhất rộng 0,25 mm.",
+      "For a 15-character sample, the 50 × 30 mm label preview showed a 41.8 mm barcode with a module width of 0.25 mm."
     ],
     app: "https://spx.khaiit96.cv/"
   },
   {
     name: "KTimer", category: "web", tags: ["HTML", "JavaScript", "Canvas API"],
     summary: ["Giữ đồng hồ nổi trên màn hình khi chuyển sang cửa sổ khác.", "Keep a clock visible while you switch between windows."],
+    problem: [
+      "Mình cần theo dõi giờ đến từng giây khi chuyển qua lại giữa nhiều cửa sổ.",
+      "I wanted to keep an eye on the seconds while switching between windows."
+    ],
     detail: [
-      "KTimer sử dụng thời gian từ Time.is. Chế độ Picture-in-Picture đưa đồng hồ ra một cửa sổ nhỏ để bạn theo dõi thời gian mà vẫn làm việc trên ứng dụng khác.",
-      "KTimer uses Time.is as its time source. Picture-in-Picture mode puts the clock in a floating window so you can keep track of time while working in another app."
+      "JavaScript lấy giờ Vĩnh Long từ Time.is, kiểm tra định dạng 24 giờ rồi vẽ lên Canvas. Trình duyệt truyền hình ảnh này vào cửa sổ Picture-in-Picture.",
+      "JavaScript reads the time in Vĩnh Long from Time.is, validates the 24-hour format and draws it on a canvas. The browser streams that canvas to a Picture-in-Picture window."
+    ],
+    result: [
+      "Trên trình duyệt hỗ trợ Picture-in-Picture, đồng hồ nổi hiển thị giờ, phút và giây ngay cả khi người dùng chuyển sang ứng dụng khác.",
+      "In browsers with Picture-in-Picture support, the floating clock shows hours, minutes and seconds even when another app is in front."
     ],
     links: [["KTimer"]]
   },
   {
     name: "QLNS", category: "web", tags: ["PHP", "Bootstrap"],
     summary: ["Ứng dụng quản lý nhân sự trên nền web, viết bằng PHP.", "A web-based human resource management application built with PHP."],
+    problem: [
+      "Khi chấm công, mình cần đối chiếu hồ sơ nhân viên với đơn vị và chức vụ trên cùng một hệ thống.",
+      "Looking up a staff record or recording attendance gets harder when employee, department and job details are scattered."
+    ],
     detail: [
-      "QLNS là một trong những dự án web đầu tiên của mình về quản lý nhân sự. Mình dùng PHP cho phần xử lý và Bootstrap để xây dựng giao diện trên trình duyệt.",
-      "QLNS is an early project of mine in human resource management. It uses PHP for server-side logic and Bootstrap for the browser interface."
+      "Đây là một trong những dự án web đầu tiên của mình. PHP xử lý dữ liệu, Bootstrap hiển thị biểu mẫu và AJAX cập nhật danh sách nhân viên.",
+      "I used PHP for data processing, Bootstrap for the forms and AJAX to update the employee list."
+    ],
+    result: [
+      "Người dùng có thể quản lý hồ sơ theo đơn vị, ghi nhận ngày công và xuất danh mục bằng cấp ra Excel với hai cột mã và tên.",
+      "Users can manage records by department, track attendance and export qualifications to Excel with a code and name for each entry."
     ],
     links: [["QLNS"]]
   },
   {
     name: "HRM Workspace Rules", category: "ai automation", tags: ["Markdown", "AGENTS.md", "Roo Code"],
     summary: ["Tập hợp hướng dẫn và quy trình dùng AI khi phát triển phần mềm HRM.", "Reusable instructions and workflows for AI-assisted HRM development."],
+    problem: [
+      "Mình muốn trợ lý AI áp dụng cùng quy tắc khi sửa giao diện và mã máy chủ của hệ thống nhân sự.",
+      "I wanted my AI coding assistant to follow the same rules when switching between the HR system’s frontend and backend."
+    ],
     detail: [
-      "Kho tài liệu tập hợp quy tắc làm việc cho trợ lý AI, hướng dẫn trong AGENTS.md và các quy trình có thể dùng lại khi thực hiện nhiều tác vụ lập trình trong cùng dự án.",
-      "This repository collects project documentation, AGENTS.md instructions, agent rules and reusable skills for software development tasks in an HRM workspace."
+      "Một kho riêng lưu hướng dẫn trong AGENTS.md, cấu hình Roo Code và các quy trình kiểm thử, gỡ lỗi, rà soát mã.",
+      "I keep AGENTS.md instructions, Roo Code settings and reusable workflows for testing, debugging and code review in a dedicated repository."
+    ],
+    result: [
+      "Hai kho mã ứng dụng dùng chung một bộ hướng dẫn. Mỗi lần thay đổi quy trình, mình chỉ cần cập nhật ở một nơi và có thể xem lại lịch sử bằng Git.",
+      "The two repositories share one set of instructions. I can update a workflow in one place and review its history in Git."
     ],
     links: [["hrm-workflow"]]
   }
@@ -125,7 +219,7 @@ const searchableProjects = projects.map(project => ({
     ...[project.name, ...project.tags].map(value => searchTerms(value).join("")),
     ...project.category.split(" ").map(category => categoryLabels.get(category)),
     ...(project.links || []).flat()].join(" ")),
-  description: normalize([...project.summary, ...project.detail].join(" "))
+  description: normalize([...project.summary, ...project.problem, ...project.detail, ...project.result].join(" "))
 }));
 
 function renderProjects() {
@@ -203,7 +297,18 @@ function syncProject() {
   one(".detail .art").className = "art art-" + index;
   one("#detail-title").textContent = project.name;
   one(".detail .tags").innerHTML = tags(project);
-  one(".detail p").textContent = translate(project.detail);
+  one("#detail-summary").textContent = translate(project.problem);
+  one("#detail-method").textContent = translate(project.detail);
+  one("#detail-result").textContent = translate(project.result);
+  const evidence = one("#detail-evidence");
+  evidence.hidden = !project.evidence;
+  if (project.evidence) {
+    evidence.href = project.evidence.url;
+    evidence.textContent = translate(project.evidence.label);
+  } else {
+    evidence.removeAttribute("href");
+    evidence.textContent = "";
+  }
   one(".detail .actions").innerHTML = project.app
     ? `<a class="btn primary" href="${project.app}" target="_blank" rel="noopener noreferrer">${translate(["Mở ứng dụng", "Open application"])}</a>`
     : project.links.map(([repo, title]) =>
