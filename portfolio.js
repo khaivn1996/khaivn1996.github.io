@@ -118,19 +118,26 @@ function tags(project) {
 
 const projectSearch = one("#project-search");
 const normalize = value => value.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/g,"d");
+const searchTerms = value => normalize(value).split(/[\s_\-‐‑–—]+/).filter(Boolean);
 const categoryLabels = new Map([...all(".filters button")].map(button => [button.dataset.filter, button.textContent]));
-const searchableProjects = projects.map(project => normalize([
-  project.name, project.category, project.keywords, ...project.tags, ...project.summary,
-  ...project.category.split(" ").map(category => categoryLabels.get(category)),
-  ...project.detail, ...(project.links || []).flat()
-].join(" ")));
+const searchableProjects = projects.map(project => ({
+  keywords: normalize([project.name, project.category, project.keywords, ...project.tags,
+    ...[project.name, ...project.tags].map(value => searchTerms(value).join("")),
+    ...project.category.split(" ").map(category => categoryLabels.get(category)),
+    ...(project.links || []).flat()].join(" ")),
+  description: normalize([...project.summary, ...project.detail].join(" "))
+}));
 
 function renderProjects() {
-  const query = normalize(projectSearch.value.trim()).replace(/\s+/g, " ");
+  const terms = searchTerms(projectSearch.value);
   grid.innerHTML = projects.map((project, index) => {
     const categories = project.category.split(" ");
     if (filter !== "all" && !categories.includes(filter)) return "";
-    if (query === "ai" ? !categories.includes("ai") : !searchableProjects[index].includes(query)) return "";
+    if (terms.includes("ai") && !categories.includes("ai")) return "";
+    const {keywords, description} = searchableProjects[index];
+    // Match technologies independently, but keep phrases in the descriptions together.
+    const phrase = terms.filter(term => !keywords.includes(term)).join(" ");
+    if (!description.includes(phrase)) return "";
     const action = translate(["Chi tiết dự án", "Project details"]);
     return `<article class="card">
       <div class="art art-${index}"></div>
@@ -175,10 +182,20 @@ all(".filters button").forEach(button => button.addEventListener("click", () => 
   renderProjects();
 }));
 
-grid.addEventListener("click", event => {
-  const button = event.target.closest("[data-index]");
-  if (!button) return;
-  const index = button.dataset.index;
+const projectHashes = projects.map(project => "#project/" + project.name.toLowerCase().replace(/\s+/g, "-"));
+const copyLink = one("#copy-link");
+const linkField = one("#project-link");
+
+function syncProject() {
+  const index = projectHashes.indexOf(location.hash);
+  if (index === -1) {
+    if (dialog.open) dialog.close();
+    if (location.hash.startsWith("#project/")) {
+      history.replaceState(null, "", "#projects");
+      one("#projects").scrollIntoView({behavior:"instant"});
+    }
+    return;
+  }
   const project = projects[index];
   one(".detail .art").className = "art art-" + index;
   one("#detail-title").textContent = project.name;
@@ -190,11 +207,56 @@ grid.addEventListener("click", event => {
     `<a class="btn secondary" href="https://github.com/khaivn1996/${repo}" target="_blank" rel="noopener noreferrer">
       <svg aria-hidden="true"><use href="#git"/></svg>${title || translate(["Xem trên GitHub", "View on GitHub"])}
     </a>`).join("");
-  dialog.showModal();
+  linkField.hidden = true;
+  linkField.value = new URL(projectHashes[index], one('link[rel="canonical"]').href).href;
+  one("#copy-label").textContent = translate(["Sao chép liên kết", "Copy link"]);
+  if (!dialog.open) dialog.showModal();
   dialog.scrollTop = 0;
+}
+grid.addEventListener("click", event => {
+  const button = event.target.closest("[data-index]");
+  if (!button) return;
+  const hash = projectHashes[button.dataset.index];
+  history.pushState({project:hash}, "", hash);
+  syncProject();
 });
+window.addEventListener("hashchange", syncProject);
 one(".close").addEventListener("click", () => dialog.close());
 dialog.addEventListener("click", event => { if (event.target === dialog) dialog.close(); });
+dialog.addEventListener("close", () => {
+  const index = projectHashes.indexOf(location.hash);
+  if (dialog.open || index === -1) return;
+  const target = grid.querySelector('[data-index="' + index + '"]') || projectSearch;
+  if (history.state?.project === location.hash) {
+    // Restoring a fragment can reset focus after the native dialog has returned it.
+    window.addEventListener("hashchange", () => {
+      if (document.activeElement === document.body) target.focus();
+    }, {once:true});
+    history.back();
+  } else {
+    history.replaceState(null, "", "#projects");
+    target.focus({preventScroll:true});
+    one("#projects").scrollIntoView({behavior:"instant"});
+    if (target.getBoundingClientRect().bottom > window.innerHeight) {
+      target.scrollIntoView({block:"center", behavior:"instant"});
+    }
+  }
+});
+copyLink.addEventListener("click", async () => {
+  const url = linkField.value;
+  try {
+    await navigator.clipboard.writeText(url);
+    if (linkField.value !== url || !dialog.open) return;
+    linkField.hidden = true;
+    one("#copy-label").textContent = translate(["Đã sao chép", "Link copied"]);
+  } catch {
+    if (linkField.value !== url || !dialog.open) return;
+    one("#copy-label").textContent = translate(["Sao chép thủ công", "Copy manually"]);
+    linkField.hidden = false;
+    linkField.focus();
+    linkField.select();
+  }
+});
 
 function showMenu(open) {
   menu.setAttribute("aria-expanded", open);
@@ -270,6 +332,34 @@ const moreRepos = one("#more-repos");
 const repoSearch = one("#repo-search");
 const repoType = one("#repo-type");
 const refresh = one("#refresh");
+const repoNotes = new Map([
+  ["ai-group-chat", ["So sánh và tổng hợp câu trả lời từ nhiều trợ lý AI.", "Compare and summarize replies from multiple AI assistants."]],
+  ["khaivn1996", ["Hồ sơ GitHub và các dự án của KhaiIT.", "KhaiIT’s GitHub profile and projects."]],
+  ["kalo", ["Giao diện chat thử nghiệm bằng Rust với dữ liệu mẫu.", "A Rust chat interface prototype with sample data."]],
+  ["gemini-default-ai-phone", ["Mở Gemini bằng giọng nói hoặc phím trợ lý trên Android.", "Launch Gemini by voice or with the Android assistant button."]],
+  ["noti-keeper", ["Duy trì kết nối FCM để giảm độ trễ thông báo trên Android.", "Keep FCM connected to reduce Android notification delays."]],
+  ["uboot-ipq60xx-build", ["Mã nguồn và công cụ biên dịch U-Boot cho IPQ60xx.", "U-Boot source and build tools for IPQ60xx."]],
+  ["LiBwrt-6.x", ["Firmware cho bộ định tuyến dựa trên OpenWrt.", "Router firmware based on OpenWrt."]],
+  ["sbadmin", ["Giao diện quản trị SB Admin 2 của Start Bootstrap.", "The SB Admin 2 dashboard theme by Start Bootstrap."]],
+  ["qlct_fe", ["Giao diện quản lý thu chi KWallet bằng Vue.", "KWallet’s expense tracking interface in Vue."]],
+  ["qlct_be", ["API quản lý thu chi của KWallet bằng NestJS.", "KWallet’s expense tracking API built with NestJS."]]
+]);
+const featuredRepos = new Map();
+for (const project of projects) {
+  for (const [name] of project.links || []) {
+    if (featuredRepos.has(name) && name !== project.links[0][0]) continue;
+    featuredRepos.set(name, project);
+  }
+}
+const fallbackRepos = [...featuredRepos.keys()].map(name => ({name, fork:name === "Real-Time-Translator"}));
+
+function repoDescription(repo) {
+  const note = repoNotes.get(repo.name);
+  if (note) return translate(note);
+  const project = featuredRepos.get(repo.name);
+  return repo.description || (project ? translate(project.summary) : "");
+}
+
 let repositories = null;
 let loading = false;
 let loadError = false;
@@ -277,22 +367,30 @@ let expanded = false;
 
 function renderRepositories() {
   const notice = loading ? translate(["Đang tải dữ liệu GitHub…", "Loading GitHub data…"])
-    : loadError ? translate(["Chưa tải được dữ liệu. Hãy thử làm mới hoặc xem trên GitHub.", "Could not load data. Try refreshing or view on GitHub."]) : "";
+    : loadError ? translate(["Chưa thể cập nhật từ GitHub", "Could not refresh from GitHub"]) : "";
   if (!repositories) {
     repoStatus.textContent = notice;
     return;
   }
   const type = repoType.value;
-  const q = normalize(repoSearch.value.trim());
-  const matches = repositories.filter(r =>
-    (type === "all" || r.fork === (type === "fork")) &&
-    normalize([r.name, r.description, r.language].join(" ")).includes(q)
-  );
+  const terms = searchTerms(repoSearch.value);
+  const matches = repositories.filter(r => {
+    if (type !== "all" && r.fork !== (type === "fork")) return false;
+    const project = featuredRepos.get(r.name);
+    const text = normalize([r.name, r.description, repoDescription(r), r.language, project?.name,
+      ...(project?.tags || []), ...(repoNotes.get(r.name) || [])].join(" "));
+    const isAI = project?.category.split(" ").includes("ai") || /\bai\b/.test(text.replace(/_/g, " "));
+    return terms.every(term => term === "ai" ? isAI : text.includes(term));
+  });
   const count = matches.length;
   const summary = count
     ? count + "/" + repositories.length + translate([" kho công khai", " public repositories"])
     : translate(["Không có kho mã phù hợp.", "No matching repositories."]);
-  repoStatus.textContent = [notice, summary].filter(Boolean).join(" · ");
+  const source = repositories === fallbackRepos
+    ? translate(["Danh sách dự phòng từ các dự án nổi bật", "Backup list from featured projects"])
+    : loadError ? translate(["Dữ liệu từ lần tải thành công gần nhất", "Last successful results"]) : "";
+  repoStatus.textContent = [notice, source, summary].filter(Boolean).join(" · ");
+  const dateFormat = new Intl.DateTimeFormat(language === "vi" ? "vi-VN" : "en-GB", {day:"2-digit",month:"2-digit",year:"numeric"});
   const fragment = document.createDocumentFragment();
   for (const r of matches.slice(0, expanded ? count : 6)) {
     const item = document.createElement("article");
@@ -302,20 +400,24 @@ function renderRepositories() {
     link.rel = "noopener noreferrer";
     link.textContent = r.name;
     item.append(link);
-    if (r.description) {
+    const summaryText = repoDescription(r);
+    if (summaryText) {
       const description = document.createElement("p");
-      description.textContent = r.description;
+      description.textContent = summaryText;
       item.append(description);
     }
     const meta = document.createElement("small");
-    meta.textContent = [r.language, r.fork && "Fork", r.archived && translate(["Đã lưu trữ","Archived"]), "★ " + (r.stargazers_count || 0)].filter(Boolean).join(" · ");
-    item.append(meta);
+    const date = Date.parse(r.pushed_at || r.updated_at);
+    const updated = Number.isFinite(date) && translate(["Cập nhật ", "Updated "]) + dateFormat.format(date);
+    meta.textContent = [r.language, r.fork && "Fork", r.archived && translate(["Đã lưu trữ","Archived"]),
+      r.stargazers_count > 0 && "★ " + r.stargazers_count, updated].filter(Boolean).join(" · ");
+    if (meta.textContent) item.append(meta);
     fragment.append(item);
   }
   repoList.replaceChildren(fragment);
   moreRepos.hidden = count <= 6;
   moreRepos.setAttribute("aria-expanded", String(expanded));
-  moreRepos.textContent = expanded ? translate(["Thu gọn", "Show less"])
+  moreRepos.textContent = moreRepos.hidden ? "" : expanded ? translate(["Thu gọn", "Show less"])
     : translate(["Xem thêm " + (count - 6) + " kho", "Show " + (count - 6) + " more repositories"]);
 }
 
@@ -345,6 +447,7 @@ async function loadRepositories() {
     repositories = [...found.values()];
   } catch {
     loadError = true;
+    if (!repositories) repositories = fallbackRepos;
   } finally {
     clearTimeout(timeout);
     loading = false;
@@ -362,6 +465,7 @@ moreRepos.addEventListener("click", () => {
 });
 one("#year").textContent = new Date().getFullYear();
 changeLanguage(language);
+syncProject();
 
 // The first repository render can move the sections below it. Respect manual navigation while it loads.
 const initialLayout = new AbortController();

@@ -19,6 +19,7 @@ button,a{color:inherit;cursor:pointer;font:inherit;text-decoration:none;touch-ac
 button{background:none;border:none;padding:0}
 a,button{transition:color .18s,background .18s,border-color .18s,transform .18s}
 :focus-visible{outline:3px solid #a797ff;outline-offset:5px}
+[data-theme=light] :focus-visible{outline-color:#6440c4}
 ::selection{background:#6be9c5;color:#090b16}
 svg,img{display:block}
 [hidden]{display:none!important}
@@ -116,12 +117,15 @@ dialog{background:var(--panel);padding:0;color:var(--ink);border:1px solid #3639
 dialog::backdrop{background:#040611c9;backdrop-filter:blur(6px)}
 .close{position:absolute;z-index:1;top:.9rem;right:.9rem;background:#090b16ee;border:1px solid #ffffff4d;width:2.6rem;height:2.6rem;border-radius:50%;display:grid;place-items:center}
 .close:hover{color:var(--mint);border-color:var(--mint)}
+dialog .close:focus-visible{outline-color:white;outline-offset:-5px}
 .detail-body{padding:1.65rem 1.85rem 1.9rem}
 .detail-body h2{font-size:1.8rem}
 .detail-body .tags{margin:.8rem 0 1.15rem}
 .detail-body p{line-height:1.75}
 .detail-body .actions{margin-top:1.4rem}
 .detail-body .btn{min-height:2.8rem;padding:.75rem 1rem}
+#copy-link{display:flex;align-items:center;gap:.5rem;margin-top:.9rem;min-height:2.5rem}
+#project-link{width:100%;margin-top:.4rem}
 @media(min-width:110rem){
   .wrap{width:78%;max-width:104rem}
   .scene{max-width:135rem;left:50%;transform:translateX(-50%);width:100%}

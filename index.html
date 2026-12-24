@@ -31,8 +31,8 @@
     }
   </script>
   <link rel="preload" href="assets/inter-regular.woff" as="font" type="font/woff" crossorigin>
-  <link rel="stylesheet" href="style.css">
-  <script src="portfolio.js?v=9b29186053" defer></script>
+  <link rel="stylesheet" href="style.css?v=7ef38ea577">
+  <script src="portfolio.js?v=eb5035c9a3" defer></script>
 </head>
 <body>
   <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="symbols">
@@ -198,13 +198,20 @@
     </section>
   </main>
   <footer class="wrap"><span>© <span id="year">2026</span> KhaiIT</span><a href="#home" data-en="Back to top">Về đầu trang</a></footer>
-  <dialog aria-labelledby="detail-title">
+  <dialog aria-labelledby="detail-title" aria-describedby="detail-summary">
     <div class="detail">
       <button type="button" class="close" aria-label="Đóng" data-label="Close" autofocus>
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m5 5 14 14M5 19 19 5"/></svg>
       </button>
       <div class="art"></div>
-      <div class="detail-body"><h2 id="detail-title"></h2><div class="tags"></div><p></p><div class="actions"></div></div>
+      <div class="detail-body">
+        <h2 id="detail-title"></h2><div class="tags"></div><p id="detail-summary"></p><div class="actions"></div>
+        <button type="button" class="text-link" id="copy-link" aria-labelledby="copy-label">
+          <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg>
+          <span id="copy-label" aria-live="polite"></span>
+        </button>
+        <input id="project-link" type="text" readonly hidden aria-label="Liên kết dự án" data-label="Project link">
+      </div>
     </div>
   </dialog>
 </body>
